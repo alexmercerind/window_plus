@@ -1,6 +1,6 @@
 // ignore_for_file: prefer_const_constructors_in_immutables
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:win32/win32.dart';
 
 import 'package:window_plus/src/common.dart';
@@ -42,7 +42,7 @@ class WindowCaptionArea extends StatelessWidget {
         }
       },
       child: Container(
-        color: Colors.transparent,
+        color: const Color(0x00000000),
         width: width,
         height: height,
         child: child,
@@ -132,12 +132,12 @@ class WindowMinimizeButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = this.colors ??
         WindowButtonColors(
-          iconNormal: Theme.of(context).brightness == Brightness.dark ? const Color(0xFFFFFFFF) : const Color(0xFF000000),
-          iconMouseDown: Theme.of(context).brightness == Brightness.dark ? const Color(0xFFFFFFFF) : const Color(0xFF000000),
-          iconMouseOver: Theme.of(context).brightness == Brightness.dark ? const Color(0xFFFFFFFF) : const Color(0xFF000000),
-          normal: Colors.transparent,
-          mouseOver: Theme.of(context).brightness == Brightness.dark ? const Color(0xFFFFFFFF).withValues(alpha: 0.04) : const Color(0xFF000000).withValues(alpha: 0.04),
-          mouseDown: Theme.of(context).brightness == Brightness.dark ? const Color(0xFFFFFFFF).withValues(alpha: 0.08) : const Color(0xFF000000).withValues(alpha: 0.08),
+          iconNormal: MediaQuery.of(context).platformBrightness == Brightness.dark ? const Color(0xFFFFFFFF) : const Color(0xFF000000),
+          iconMouseDown: MediaQuery.of(context).platformBrightness == Brightness.dark ? const Color(0xFFFFFFFF) : const Color(0xFF000000),
+          iconMouseOver: MediaQuery.of(context).platformBrightness == Brightness.dark ? const Color(0xFFFFFFFF) : const Color(0xFF000000),
+          normal: const Color(0x00000000),
+          mouseOver: MediaQuery.of(context).platformBrightness == Brightness.dark ? const Color(0xFFFFFFFF).withValues(alpha: 0.04) : const Color(0xFF000000).withValues(alpha: 0.04),
+          mouseDown: MediaQuery.of(context).platformBrightness == Brightness.dark ? const Color(0xFFFFFFFF).withValues(alpha: 0.08) : const Color(0xFF000000).withValues(alpha: 0.08),
         );
     return WindowButton(
       key: key,
@@ -167,12 +167,12 @@ class WindowMaximizeButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = this.colors ??
         WindowButtonColors(
-          iconNormal: Theme.of(context).brightness == Brightness.dark ? const Color(0xFFFFFFFF) : const Color(0xFF000000),
-          iconMouseDown: Theme.of(context).brightness == Brightness.dark ? const Color(0xFFFFFFFF) : const Color(0xFF000000),
-          iconMouseOver: Theme.of(context).brightness == Brightness.dark ? const Color(0xFFFFFFFF) : const Color(0xFF000000),
-          normal: Colors.transparent,
-          mouseOver: Theme.of(context).brightness == Brightness.dark ? const Color(0xFFFFFFFF).withValues(alpha: 0.04) : const Color(0xFF000000).withValues(alpha: 0.04),
-          mouseDown: Theme.of(context).brightness == Brightness.dark ? const Color(0xFFFFFFFF).withValues(alpha: 0.08) : const Color(0xFF000000).withValues(alpha: 0.08),
+          iconNormal: MediaQuery.of(context).platformBrightness == Brightness.dark ? const Color(0xFFFFFFFF) : const Color(0xFF000000),
+          iconMouseDown: MediaQuery.of(context).platformBrightness == Brightness.dark ? const Color(0xFFFFFFFF) : const Color(0xFF000000),
+          iconMouseOver: MediaQuery.of(context).platformBrightness == Brightness.dark ? const Color(0xFFFFFFFF) : const Color(0xFF000000),
+          normal: const Color(0x00000000),
+          mouseOver: MediaQuery.of(context).platformBrightness == Brightness.dark ? const Color(0xFFFFFFFF).withValues(alpha: 0.04) : const Color(0xFF000000).withValues(alpha: 0.04),
+          mouseDown: MediaQuery.of(context).platformBrightness == Brightness.dark ? const Color(0xFFFFFFFF).withValues(alpha: 0.08) : const Color(0xFF000000).withValues(alpha: 0.08),
         );
     return WindowButton(
       key: key,
@@ -202,12 +202,12 @@ class WindowRestoreButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = this.colors ??
         WindowButtonColors(
-          iconNormal: Theme.of(context).brightness == Brightness.dark ? const Color(0xFFFFFFFF) : const Color(0xFF000000),
-          iconMouseDown: Theme.of(context).brightness == Brightness.dark ? const Color(0xFFFFFFFF) : const Color(0xFF000000),
-          iconMouseOver: Theme.of(context).brightness == Brightness.dark ? const Color(0xFFFFFFFF) : const Color(0xFF000000),
-          normal: Colors.transparent,
-          mouseOver: Theme.of(context).brightness == Brightness.dark ? const Color(0xFFFFFFFF).withValues(alpha: 0.04) : const Color(0xFF000000).withValues(alpha: 0.04),
-          mouseDown: Theme.of(context).brightness == Brightness.dark ? const Color(0xFFFFFFFF).withValues(alpha: 0.08) : const Color(0xFF000000).withValues(alpha: 0.08),
+          iconNormal: MediaQuery.of(context).platformBrightness == Brightness.dark ? const Color(0xFFFFFFFF) : const Color(0xFF000000),
+          iconMouseDown: MediaQuery.of(context).platformBrightness == Brightness.dark ? const Color(0xFFFFFFFF) : const Color(0xFF000000),
+          iconMouseOver: MediaQuery.of(context).platformBrightness == Brightness.dark ? const Color(0xFFFFFFFF) : const Color(0xFF000000),
+          normal: const Color(0x00000000),
+          mouseOver: MediaQuery.of(context).platformBrightness == Brightness.dark ? const Color(0xFFFFFFFF).withValues(alpha: 0.04) : const Color(0xFF000000).withValues(alpha: 0.04),
+          mouseDown: MediaQuery.of(context).platformBrightness == Brightness.dark ? const Color(0xFFFFFFFF).withValues(alpha: 0.08) : const Color(0xFF000000).withValues(alpha: 0.08),
         );
     return WindowButton(
       key: key,
@@ -237,7 +237,7 @@ class WindowCloseButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = this.colors ??
         WindowButtonColors(
-          iconNormal: Theme.of(context).brightness == Brightness.dark ? const Color(0xFFFFFFFF) : const Color(0xFF000000),
+          iconNormal: MediaQuery.of(context).platformBrightness == Brightness.dark ? const Color(0xFFFFFFFF) : const Color(0xFF000000),
           iconMouseDown: const Color(0xFFFFFFFF),
           iconMouseOver: const Color(0xFFFFFFFF),
           normal: const Color(0x00000000),
@@ -369,8 +369,8 @@ class WindowCaption extends StatelessWidget {
             : SizedBox(
                 width: double.infinity,
                 height: WindowPlus.instance.captionHeight,
-                child: Theme(
-                  data: Theme.of(context).copyWith(brightness: brightness),
+                child: MediaQuery(
+                  data: MediaQuery.of(context).copyWith(platformBrightness: brightness),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     crossAxisAlignment: CrossAxisAlignment.center,

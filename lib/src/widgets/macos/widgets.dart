@@ -1,6 +1,6 @@
 // ignore_for_file: prefer_const_constructors_in_immutables
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:window_plus/src/window_plus.dart';
 
 class WindowCaption extends StatelessWidget {
@@ -27,7 +27,7 @@ class WindowCaption extends StatelessWidget {
                   }
                 },
                 child: Container(
-                  color: Colors.transparent,
+                  color: const Color(0x00000000),
                   width: double.infinity,
                   height: WindowPlus.instance.captionHeight,
                 ),

@@ -14,7 +14,7 @@ dependencies:
   meta: ^1.17.0
   path: ^1.9.1
   plugin_platform_interface: ^2.1.8
-  safe_local_storage: ^2.0.4
+  safe_local_storage: ^2.0.7
   win32: ^6.3.0
 
 dev_dependencies:

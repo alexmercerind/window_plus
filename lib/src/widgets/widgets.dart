@@ -2,7 +2,7 @@
 
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import 'macos/widgets.dart' as macos;
 import 'win32/widgets.dart' as win32;
