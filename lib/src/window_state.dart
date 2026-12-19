@@ -11,6 +11,8 @@ import 'package:window_plus/src/common.dart';
 import 'package:window_plus/src/models/saved_window_state.dart';
 
 class WindowState {
+  static const Duration _kUncloakTimeout = Duration(milliseconds: 500);
+
   final String application;
   final bool enableCustomFrame;
   final bool enableEventStreams;
@@ -47,7 +49,23 @@ class WindowState {
           },
         );
       } catch (_) {}
+      if (Platform.isWindows) {
+        await _uncloak();
+      }
     });
+  }
+
+  Future<void> _uncloak() async {
+    try {
+      // The second frame is awaited because [WidgetsBinding.endOfFrame] completes before rasterization.
+      await Future(() async {
+        await WidgetsBinding.instance.endOfFrame;
+        await WidgetsBinding.instance.endOfFrame;
+      }).timeout(_kUncloakTimeout);
+    } catch (_) {}
+    try {
+      await channel.invokeMethod(kUncloakMethodName);
+    } catch (_) {}
   }
 
   Future<dynamic> methodCallHandler(MethodCall call) async {}

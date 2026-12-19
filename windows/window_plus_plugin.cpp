@@ -167,6 +167,11 @@ void WindowPlusPlugin::AlignChildContent() {
   ::MoveWindow(registrar_->GetView()->GetNativeWindow(), frame.left, frame.top, frame.right - frame.left, frame.bottom - frame.top, TRUE);
 }
 
+void WindowPlusPlugin::SetCloaked(bool cloaked) {
+  BOOL value = cloaked ? TRUE : FALSE;
+  ::DwmSetWindowAttribute(GetWindow(), DWMWA_CLOAK, &value, sizeof(value));
+}
+
 void WindowPlusPlugin::SetMinimumSize(flutter::EncodableMap& args) {
   auto width = std::get<double>(args.at(flutter::EncodableValue("width")));
   auto height = std::get<double>(args.at(flutter::EncodableValue("height")));
@@ -607,6 +612,8 @@ void WindowPlusPlugin::HandleMethodCall(const flutter::MethodCall<flutter::Encod
     result->Success(flutter::EncodableValue(reinterpret_cast<int64_t>(GetWindow())));
   } else if (method_call.method_name().compare(kNotifyFirstFrameRasterizedMethodName) == 0) {
     first_frame_rasterized_ = true;
+    // The first frame may not be presented yet or may be discarded by the resize, which results in a white flash.
+    SetCloaked(true);
     auto arguments = std::get<flutter::EncodableMap>(*method_call.arguments());
     try {
       auto saved_window_state = arguments[flutter::EncodableValue("savedWindowState")];
@@ -621,6 +628,10 @@ void WindowPlusPlugin::HandleMethodCall(const flutter::MethodCall<flutter::Encod
       // Typically, an instance of |std::bad_variant_access| will be received.
       ::ShowWindow(GetWindow(), SW_SHOWNORMAL);
     }
+    result->Success();
+  } else if (method_call.method_name().compare(kUncloakMethodName) == 0) {
+    ::DwmFlush();
+    SetCloaked(false);
     // Request focus.
     ::SetForegroundWindow(GetWindow());
     result->Success();

@@ -12,6 +12,7 @@ static constexpr auto kGetMinimumSizeMethodName = "getMinimumSize";
 static constexpr auto kSetMinimumSizeMethodName = "setMinimumSize";
 static constexpr auto kWindowCloseReceivedMethodName = "windowCloseReceived";
 static constexpr auto kNotifyFirstFrameRasterizedMethodName = "notifyFirstFrameRasterized";
+static constexpr auto kUncloakMethodName = "uncloak";
 static constexpr auto kWindowMovedMethodName = "windowMoved";
 static constexpr auto kWindowResizedMethodName = "windowResized";
 static constexpr auto kWindowActivatedMethodName = "windowActivated";

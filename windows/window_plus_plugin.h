@@ -65,6 +65,9 @@ class WindowPlusPlugin : public flutter::Plugin {
 
   void AlignChildContent();
 
+  // Sets whether the window is cloaked i.e. composed by DWM, but not visible on the screen.
+  void SetCloaked(bool cloaked);
+
   // Sets minimum size of the window.
   void SetMinimumSize(flutter::EncodableMap& args);
 
